@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheger Living Properties — Find Your Place in the City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep-green: #1a2e20;
+  --mid-green: #2d4a35;
+  --light-green: #3d6145;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #9a7c38;
+  --charcoal: #1c1c1e;
+  --off-white: #f8f5f0;
+  --warm-beige: #ede8df;
+  --beige-mid: #d4cfc6;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-muted: #8a8a8a;
+  --border: rgba(201,168,76,0.2);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep-green); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── TYPOGRAPHY ── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+.serif-display { font-family: 'DM Serif Display', serif; }
+
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1.1; }
+p { line-height: 1.7; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s var(--transition);
+}
+nav.scrolled {
+  background: rgba(26,46,32,0.96);
+  backdrop-filter: blur(20px);
+  padding: 14px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--gold); font-weight: 500;
+}
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 500;
+  color: var(--white); letter-spacing: 0.02em;
+}
+.nav-logo-text span { color: var(--gold); }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--deep-green);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 13px; font-weight: 500;
+  text-decoration: none; letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.nav-mobile-toggle { display: none; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--deep-green);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(61,97,69,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    linear-gradient(160deg, #0d1f12 0%, #1a2e20 40%, #243829 100%);
+}
+.hero-grain {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image: linear-gradient(rgba(201,168,76,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.5) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-circles {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.15);
+  animation: pulse-ring 8s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width: 500px; height: 500px; right: -100px; top: -100px; animation-delay: 0s; }
+.hero-circle:nth-child(2) { width: 700px; height: 700px; right: -200px; top: -200px; animation-delay: 2s; }
+.hero-circle:nth-child(3) { width: 900px; height: 900px; right: -300px; top: -300px; animation-delay: 4s; }
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.08; transform: scale(1.05); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  opacity: 0; animation: fade-up 0.8s 0.3s var(--transition) forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold-dim);
+}
+.hero-h1 {
+  font-size: clamp(52px, 8vw, 96px);
+  color: var(--white); line-height: 1.0;
+  margin-bottom: 24px;
+  opacity: 0; animation: fade-up 0.8s 0.5s var(--transition) forwards;
+}
+.hero-h1 em {
+  font-style: italic; color: var(--gold);
+  font-family: 'DM Serif Display', serif;
+}
+.hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.65);
+  max-width: 520px; margin: 0 auto 48px;
+  font-weight: 300; line-height: 1.8;
+  opacity: 0; animation: fade-up 0.8s 0.7s var(--transition) forwards;
+}
+.hero-search {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 20px;
+  padding: 8px 8px 8px 24px;
+  display: flex; align-items: center; gap: 8px;
+  max-width: 700px; margin: 0 auto 40px;
+  opacity: 0; animation: fade-up 0.8s 0.9s var(--transition) forwards;
+  flex-wrap: wrap;
+}
+.hero-search select, .hero-search input {
+  background: transparent; border: none; outline: none;
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 14px; padding: 10px 12px;
+  cursor: pointer;
+  flex: 1; min-width: 100px;
+}
+.hero-search select option { background: var(--deep-green); color: var(--white); }
+.hero-search .divider { width: 1px; height: 24px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+.hero-search-btn {
+  background: var(--gold); color: var(--deep-green);
+  border: none; cursor: pointer;
+  padding: 14px 28px; border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.3s; flex-shrink: 0;
+  white-space: nowrap;
+}
+.hero-search-btn:hover { background: var(--gold-light); transform: scale(1.02); }
+.hero-ctas {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  opacity: 0; animation: fade-up 0.8s 1.1s var(--transition) forwards;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--deep-green);
+  padding: 16px 36px; border-radius: 50px;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 15px 36px; border-radius: 50px;
+  font-size: 14px; font-weight: 400; letter-spacing: 0.05em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.3s; cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+.hero-stats {
+  position: absolute; bottom: 50px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 60px;
+  z-index: 2;
+  opacity: 0; animation: fade-up 0.8s 1.3s var(--transition) forwards;
+}
+.hero-stat { text-align: center; }
+.hero-stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; color: var(--gold); line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+.hero-scroll {
+  position: absolute; bottom: 30px; right: 50px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; z-index: 2;
+  animation: fade-up 1s 1.5s both;
+}
+.hero-scroll-line {
+  width: 1px; height: 50px; background: linear-gradient(var(--gold), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── SECTION LAYOUT ── */
+section { padding: 100px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 60px; }
+.section-header { margin-bottom: 64px; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.section-eyebrow::before {
+  content: ''; display: block; width: 24px; height: 1px; background: var(--gold-dim);
+}
+.section-title {
+  font-size: clamp(36px, 4vw, 56px);
+  color: var(--text-dark); margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; color: var(--text-muted); font-weight: 300; max-width: 480px;
+}
+
+/* ── FEATURED LISTINGS ── */
+.listings-section { background: var(--white); }
+.listings-tabs {
+  display: flex; gap: 4px;
+  background: var(--warm-beige);
+  border-radius: 50px; padding: 4px;
+  width: fit-content; margin-bottom: 48px;
+}
+.tab-btn {
+  padding: 10px 24px; border-radius: 50px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer;
+  background: transparent; color: var(--text-muted);
+  transition: all 0.3s; letter-spacing: 0.05em;
+}
+.tab-btn.active { background: var(--deep-green); color: var(--white); }
+.tab-btn:hover:not(.active) { color: var(--text-dark); }
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.property-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s var(--transition);
+  cursor: pointer;
+}
+.property-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 80px rgba(26,46,32,0.15);
+  border-color: var(--border);
+}
+.card-image {
+  position: relative; height: 240px; overflow: hidden;
+}
+.card-image-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  transition: transform 0.6s var(--transition);
+}
+.property-card:hover .card-image-placeholder { transform: scale(1.06); }
+.card-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--gold); color: var(--deep-green);
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 50px; font-weight: 500;
+}
+.card-badge.rent { background: var(--deep-green); color: var(--gold); }
+.card-save {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.3s;
+}
+.card-save:hover { background: var(--white); transform: scale(1.1); }
+.card-body { padding: 24px; }
+.card-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--deep-green); font-weight: 500;
+  margin-bottom: 8px;
+}
+.card-price span { font-size: 14px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+.card-title { font-size: 17px; color: var(--text-dark); margin-bottom: 6px; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.card-location {
+  font-size: 13px; color: var(--text-muted); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 5px;
+}
+.card-meta {
+  display: flex; gap: 16px; padding-top: 18px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.card-meta-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-muted);
+}
+.meta-icon { font-size: 15px; }
+
+/* ── WHY SHEGER ── */
+.why-section {
+  background: var(--deep-green);
+  position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+.why-section .section-title { color: var(--white); }
+.why-section .section-sub { color: rgba(255,255,255,0.5); }
+.why-section .section-eyebrow { color: var(--gold); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.why-card {
+  padding: 40px 32px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.03);
+  transition: all 0.4s var(--transition);
+  position: relative; overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+  transition: opacity 0.4s;
+}
+.why-card:hover::before { opacity: 1; }
+.why-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+.why-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; color: rgba(201,168,76,0.15);
+  line-height: 1; margin-bottom: 20px;
+  font-weight: 300;
+}
+.why-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.why-card h3 {
+  font-size: 22px; color: var(--white); margin-bottom: 12px;
+}
+.why-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+/* ── CATEGORIES ── */
+.categories-section { background: var(--off-white); }
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.cat-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative; height: 220px;
+  cursor: pointer;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  transition: transform 0.4s var(--transition);
+}
+.cat-card:first-child { grid-column: span 2; height: 280px; }
+.cat-card:hover { transform: scale(1.02); }
+.cat-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+  transition: transform 0.6s var(--transition);
+}
+.cat-card:hover .cat-bg { transform: scale(1.1); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,46,32,0.85) 0%, rgba(26,46,32,0.2) 60%, transparent 100%);
+}
+.cat-content { position: relative; z-index: 1; }
+.cat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--white); margin-bottom: 4px;
+}
+.cat-count { font-size: 12px; color: var(--gold); letter-spacing: 0.08em; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--white); }
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(0,0,0,0.06);
+  border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 80px;
+}
+.stat-block {
+  background: var(--white);
+  padding: 40px 32px; text-align: center;
+}
+.stat-block-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; color: var(--deep-green); line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-block-label { font-size: 13px; color: var(--text-muted); letter-spacing: 0.06em; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.testimonial-card {
+  padding: 36px 32px;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: var(--radius);
+  background: var(--off-white);
+  transition: all 0.4s;
+}
+.testimonial-card:hover {
+  border-color: var(--border);
+  box-shadow: 0 20px 60px rgba(26,46,32,0.08);
+}
+.testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; color: var(--text-dark); line-height: 1.6;
+  margin-bottom: 24px; font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--white); font-weight: 500;
+}
+.author-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.author-role { font-size: 12px; color: var(--text-muted); }
+
+/* ── MAP SECTION ── */
+.map-section { background: var(--warm-beige); }
+.map-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.map-visual {
+  background: var(--deep-green);
+  border-radius: 20px; height: 480px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  color: rgba(255,255,255,0.4);
+}
+.map-pin-container {
+  position: absolute; inset: 0;
+}
+.map-pin {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center;
+}
+.pin-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--white);
+  box-shadow: 0 0 0 4px rgba(201,168,76,0.3);
+  animation: pin-pulse 2s ease-in-out infinite;
+}
+.pin-label {
+  background: var(--white);
+  color: var(--deep-green);
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 50px;
+  white-space: nowrap; margin-top: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+@keyframes pin-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(201,168,76,0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(201,168,76,0.1); }
+}
+.neighborhood-list { list-style: none; }
+.neighborhood-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.neighborhood-item:hover { padding-left: 8px; }
+.neighborhood-name {
+  font-size: 16px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+}
+.neighborhood-dot { width: 8px; height: 8px; border-radius: 50%; }
+.neighborhood-count { font-size: 13px; color: var(--text-muted); }
+.neighborhood-arrow { color: var(--gold); font-size: 18px; }
+
+/* ── LIST YOUR PROPERTY ── */
+.list-section {
+  background: linear-gradient(135deg, var(--deep-green) 0%, #243829 50%, #1a2e20 100%);
+  position: relative; overflow: hidden;
+}
+.list-section::before {
+  content: 'LIST';
+  position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 300px; color: rgba(201,168,76,0.04);
+  line-height: 1; pointer-events: none; user-select: none;
+}
+.list-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.list-content .section-title { color: var(--white); }
+.list-content .section-sub { color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+.list-benefits { list-style: none; margin-bottom: 40px; }
+.list-benefit {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+  color: rgba(255,255,255,0.8); font-size: 15px;
+}
+.benefit-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 12px; flex-shrink: 0; margin-top: 2px;
+}
+.list-form {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 40px;
+  backdrop-filter: blur(10px);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block; font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%; padding: 14px 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.3s;
+}
+.form-input::placeholder { color: rgba(255,255,255,0.3); }
+.form-input:focus { border-color: rgba(201,168,76,0.5); }
+.form-select {
+  width: 100%; padding: 14px 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; cursor: pointer;
+  transition: border-color 0.3s;
+}
+.form-select option { background: var(--deep-green); }
+.form-select:focus { border-color: rgba(201,168,76,0.5); }
+
+/* ── BLOG ── */
+.blog-section { background: var(--off-white); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.blog-card {
+  background: var(--white);
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s var(--transition); cursor: pointer;
+}
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+}
+.blog-image {
+  height: 200px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.6s var(--transition);
+  font-size: 50px;
+}
+.blog-card:hover .blog-image { transform: scale(1.05); }
+.blog-body { padding: 28px 24px; }
+.blog-tag {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px; display: block;
+}
+.blog-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--text-dark); margin-bottom: 10px;
+  line-height: 1.3;
+}
+.blog-excerpt { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+.blog-meta { font-size: 12px; color: var(--beige-mid); display: flex; gap: 16px; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  background: var(--charcoal);
+  text-align: center; padding: 120px 0;
+  position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(61,97,69,0.3) 0%, transparent 70%);
+}
+.final-cta > * { position: relative; z-index: 1; }
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  color: var(--white); max-width: 700px; margin: 0 auto 24px;
+}
+.final-title em { color: var(--gold); font-style: italic; }
+.final-sub {
+  font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 48px;
+}
+.final-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep-green);
+  padding: 80px 0 40px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; color: var(--white); margin-bottom: 16px;
+}
+.footer-brand-name span { color: var(--gold); }
+.footer-brand-desc { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 260px; }
+.footer-social { display: flex; gap: 10px; margin-top: 24px; }
+.footer-social-link {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5); text-decoration: none; font-size: 15px;
+  transition: all 0.3s;
+}
+.footer-social-link:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col-title {
+  font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a {
+  font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 13px; color: rgba(255,255,255,0.3);
+}
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+
+/* ── FLOATING WHATSAPP ── */
+.whatsapp-btn {
+  position: fixed; bottom: 32px; right: 32px; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  transition: all 0.3s; animation: float-btn 3s ease-in-out infinite;
+}
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+@keyframes float-btn {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.whatsapp-btn:hover { animation: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .listings-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-card:first-child { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-mobile-toggle {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; background: none; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; color: var(--white); font-size: 20px; cursor: pointer;
+  }
+  .container { padding: 0 24px; }
+  section { padding: 70px 0; }
+  .hero-stats { display: none; }
+  .hero-scroll { display: none; }
+  .listings-grid, .why-grid, .testimonials-grid, .blog-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .map-layout, .list-layout { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .hero-search { flex-direction: column; align-items: stretch; padding: 16px; }
+  .hero-search .divider { display: none; }
+  .hero-search-btn { justify-content: center; }
+}
+
+/* ── COUNTER ANIMATION ── */
+.counter { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">SL</div>
+    <span class="nav-logo-text">Sheger<span> Living</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#listings">Listings</a></li>
+    <li><a href="#neighborhoods">Locations</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#list-property" class="nav-cta">List Your Property</a>
+  <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-circles">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Addis Ababa's Premier Property Marketplace</div>
+    <h1 class="hero-h1">Find Your <em>Perfect</em><br>Place in the City</h1>
+    <p class="hero-sub">Browse thousands of verified listings — from luxury apartments to commercial spaces — all in one place.</p>
+    <div class="hero-search">
+      <select aria-label="Purpose">
+        <option value="">Buy or Rent?</option>
+        <option>Buy</option>
+        <option>Rent</option>
+      </select>
+      <div class="divider"></div>
+      <select aria-label="Type">
+        <option value="">Property Type</option>
+        <option>Apartment</option>
+        <option>House / Villa</option>
+        <option>Commercial</option>
+        <option>Land</option>
+        <option>Office</option>
+      </select>
+      <div class="divider"></div>
+      <select aria-label="Location">
+        <option value="">Location</option>
+        <option>Bole</option>
+        <option>Kazanchis</option>
+        <option>CMC</option>
+        <option>Sarbet</option>
+        <option>Old Airport</option>
+        <option>Ayat</option>
+      </select>
+      <div class="divider"></div>
+      <input type="text" placeholder="Max budget (ETB)" aria-label="Budget" />
+      <button class="hero-search-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+    <div class="hero-ctas">
+      <a href="#listings" class="btn-primary">Browse Listings</a>
+      <a href="#list-property" class="btn-outline">List Your Property →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-number counter" data-target="1240">0</div>
+      <div class="hero-stat-label">Active Listings</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number counter" data-target="890">0</div>
+      <div class="hero-stat-label">Happy Clients</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number counter" data-target="24">0</div>
+      <div class="hero-stat-label">Neighborhoods</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number counter" data-target="99">0</div>
+      <div class="hero-stat-label">Verified Properties</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS -->
+<section class="listings-section" id="listings">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Curated for You</div>
+      <h2 class="section-title">Featured Properties</h2>
+      <p class="section-sub">Handpicked listings across Addis Ababa, verified and ready for viewing.</p>
+    </div>
+    <div class="listings-tabs reveal">
+      <button class="tab-btn active" onclick="filterTab(this,'all')">All</button>
+      <button class="tab-btn" onclick="filterTab(this,'buy')">For Sale</button>
+      <button class="tab-btn" onclick="filterTab(this,'rent')">For Rent</button>
+      <button class="tab-btn" onclick="filterTab(this,'new')">New Developments</button>
+    </div>
+    <div class="listings-grid">
+
+      <div class="property-card reveal reveal-delay-1" data-type="buy">
+        <div class="card-image" style="background: linear-gradient(135deg,#2d4a35 0%,#1a3028 100%);">
+          <div class="card-image-placeholder">🏢 Luxury Apartment</div>
+          <span class="card-badge">For Sale</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 6,500,000 <span>/ full price</span></div>
+          <div class="card-title">Skyline Penthouse, Bole</div>
+          <div class="card-location">📍 Bole Road, Near Edna Mall</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">🛏</span> 3 Beds</div>
+            <div class="card-meta-item"><span class="meta-icon">🚿</span> 2 Baths</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 180 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card reveal reveal-delay-2" data-type="rent">
+        <div class="card-image" style="background: linear-gradient(135deg,#3d2d1a 0%,#2a1f10 100%);">
+          <div class="card-image-placeholder">🏡 Modern Villa</div>
+          <span class="card-badge rent">For Rent</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 85,000 <span>/ month</span></div>
+          <div class="card-title">Garden Villa, CMC</div>
+          <div class="card-location">📍 CMC, Near Ring Road</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">🛏</span> 4 Beds</div>
+            <div class="card-meta-item"><span class="meta-icon">🚿</span> 3 Baths</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 280 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card reveal reveal-delay-3" data-type="buy">
+        <div class="card-image" style="background: linear-gradient(135deg,#1a2035 0%,#0d1525 100%);">
+          <div class="card-image-placeholder">🏗 New Development</div>
+          <span class="card-badge">New</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 4,200,000 <span>/ full price</span></div>
+          <div class="card-title">Sunrise Residences, Ayat</div>
+          <div class="card-location">📍 Ayat, Phase 3</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">🛏</span> 2 Beds</div>
+            <div class="card-meta-item"><span class="meta-icon">🚿</span> 2 Baths</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 120 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card reveal reveal-delay-1" data-type="rent">
+        <div class="card-image" style="background: linear-gradient(135deg,#2a1a35 0%,#1a1020 100%);">
+          <div class="card-image-placeholder">🏬 Commercial Space</div>
+          <span class="card-badge rent">For Rent</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 120,000 <span>/ month</span></div>
+          <div class="card-title">Prime Office Space, Kazanchis</div>
+          <div class="card-location">📍 Kazanchis, Tower Block</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">💼</span> Office</div>
+            <div class="card-meta-item"><span class="meta-icon">🏢</span> Floor 8</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 200 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card reveal reveal-delay-2" data-type="buy">
+        <div class="card-image" style="background: linear-gradient(135deg,#1a2e20 0%,#0d1f12 100%);">
+          <div class="card-image-placeholder">🏘 Family Home</div>
+          <span class="card-badge">For Sale</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 8,900,000 <span>/ full price</span></div>
+          <div class="card-title">Executive Home, Old Airport</div>
+          <div class="card-location">📍 Old Airport Road</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">🛏</span> 5 Beds</div>
+            <div class="card-meta-item"><span class="meta-icon">🚿</span> 4 Baths</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 420 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card reveal reveal-delay-3" data-type="rent">
+        <div class="card-image" style="background: linear-gradient(135deg,#2e2a1a 0%,#1f1c10 100%);">
+          <div class="card-image-placeholder">🏙 City Apartment</div>
+          <span class="card-badge rent">For Rent</span>
+          <button class="card-save" aria-label="Save property" onclick="toggleSave(this)">🤍</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">ETB 35,000 <span>/ month</span></div>
+          <div class="card-title">Studio Apartment, Sarbet</div>
+          <div class="card-location">📍 Sarbet, Near Meskel Square</div>
+          <div class="card-meta">
+            <div class="card-meta-item"><span class="meta-icon">🛏</span> 1 Bed</div>
+            <div class="card-meta-item"><span class="meta-icon">🚿</span> 1 Bath</div>
+            <div class="card-meta-item"><span class="meta-icon">📐</span> 65 m²</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:48px;" class="reveal">
+      <a href="#" class="btn-primary" style="background:var(--deep-green); color:var(--white);">View All Listings →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SHEGER -->
+<section class="why-section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" style="color:var(--gold)">Why Choose Us</div>
+      <h2 class="section-title" style="color:var(--white)">Built on Trust,<br>Driven by Results</h2>
+      <p class="section-sub">We're not just a listing platform — we're Addis Ababa's most trusted property partner.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-number">01</div>
+        <div class="why-icon">✓</div>
+        <h3>Verified Listings Only</h3>
+        <p>Every property on our platform is verified by our team. No fake listings, no wasted viewings. You browse with confidence.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-number">02</div>
+        <div class="why-icon">📣</div>
+        <h3>Social Media Reach</h3>
+        <p>Your listing reaches thousands through our Instagram, TikTok, and Telegram channels — guaranteed visibility for property owners.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-number">03</div>
+        <div class="why-icon">⚡</div>
+        <h3>Fast, Personal Support</h3>
+        <p>Real agents respond quickly. Book viewings, ask questions, and get advice from people who know the Addis market deeply.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-number">04</div>
+        <div class="why-icon">🗺</div>
+        <h3>City-Wide Coverage</h3>
+        <p>From Bole to Ayat, CMC to Sarbet — we cover every major neighborhood so you never miss the right opportunity.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-number">05</div>
+        <div class="why-icon">💼</div>
+        <h3>Professional Presentation</h3>
+        <p>Listings are presented with cinematic-quality photography and detailed descriptions that attract serious buyers and renters.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-number">06</div>
+        <div class="why-icon">📊</div>
+        <h3>Market Intelligence</h3>
+        <p>Stay ahead with real pricing data, neighborhood trends, and investment insights from our team of local market experts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Browse by Type</div>
+      <h2 class="section-title">Every Property Category,<br>One Marketplace</h2>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal reveal-delay-1">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#1a2e20,#2d4a35);">🏢</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <div class="cat-title">Apartments</div>
+          <div class="cat-count">480+ listings</div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-2">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#2e1a0d,#4a2e15);">🏡</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <div class="cat-title">Villas & Houses</div>
+          <div class="cat-count">210+ listings</div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-3">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#1a1a2e,#2d2d4a);">🏬</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <div class="cat-title">Commercial</div>
+          <div class="cat-count">140+ listings</div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-4">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#1a2820,#243830);">🌿</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <div class="cat-title">Land & Plots</div>
+          <div class="cat-count">95+ listings</div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-5">
+        <div class="cat-bg" style="background:linear-gradient(135deg,#2e2018,#3a2820);">🏗</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-content">
+          <div class="cat-title">New Developments</div>
+          <div class="cat-count">60+ listings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 64px;">
+      <div class="section-eyebrow" style="justify-content:center">Client Stories</div>
+      <h2 class="section-title">Trusted by Hundreds<br>Across the City</h2>
+    </div>
+    <div class="stats-row reveal">
+      <div class="stat-block">
+        <div class="stat-block-number counter" data-target="1240">0</div>
+        <div class="stat-block-label">Active Listings</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-block-number counter" data-target="890">0</div>
+        <div class="stat-block-label">Clients Served</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-block-number counter" data-target="320">0</div>
+        <div class="stat-block-label">Deals Closed</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-block-number counter" data-target="24">0</div>
+        <div class="stat-block-label">Neighborhoods</div>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We found our dream home in Bole in just two weeks. The team was responsive and the listing photos were beautiful. Sheger Living made the whole process feel effortless."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--deep-green);">S</div>
+          <div>
+            <div class="author-name">Sara Tesfaye</div>
+            <div class="author-role">Homebuyer, Bole</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Listed my commercial property and got serious inquiries within days. Their social media reach is incredible — I had three offers before the week was out."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--mid-green);">A</div>
+          <div>
+            <div class="author-name">Abebe Girma</div>
+            <div class="author-role">Property Owner, Kazanchis</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As an investor, I rely on accurate data. Sheger Living's market insights and verified listings helped me make confident decisions. Best platform in Addis."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--gold-dim);">M</div>
+          <div>
+            <div class="author-name">Meron Haile</div>
+            <div class="author-role">Real Estate Investor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP / NEIGHBORHOODS -->
+<section class="map-section" id="neighborhoods">
+  <div class="container">
+    <div class="map-layout">
+      <div class="reveal">
+        <div class="section-eyebrow">Location Explorer</div>
+        <h2 class="section-title">Explore Addis<br>Neighborhood by<br>Neighborhood</h2>
+        <p class="section-sub" style="margin-bottom:36px;">Click any area to browse properties in that neighborhood.</p>
+        <ul class="neighborhood-list">
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:var(--gold)"></span>Bole</span>
+            <span class="neighborhood-count">240 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:var(--light-green)"></span>CMC</span>
+            <span class="neighborhood-count">180 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:var(--gold-dim)"></span>Kazanchis</span>
+            <span class="neighborhood-count">156 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:#7a9e82"></span>Sarbet</span>
+            <span class="neighborhood-count">130 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:#c4a882"></span>Old Airport</span>
+            <span class="neighborhood-count">115 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+          <li class="neighborhood-item">
+            <span class="neighborhood-name"><span class="neighborhood-dot" style="background:#9ab87a"></span>Ayat</span>
+            <span class="neighborhood-count">90 properties</span>
+            <span class="neighborhood-arrow">→</span>
+          </li>
+        </ul>
+      </div>
+      <div class="map-visual reveal reveal-delay-2">
+        <div class="map-placeholder">
+          <div style="font-size:50px; opacity:0.3">🗺</div>
+          <span style="font-size:13px; letter-spacing:0.1em; text-transform:uppercase;">Interactive Map</span>
+          <span style="font-size:12px; opacity:0.5; text-align:center; max-width:200px;">Embed Google Maps or Mapbox here for live neighborhood browsing</span>
+        </div>
+        <div class="map-pin-container">
+          <div class="map-pin" style="left:55%; top:30%">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Bole — 240</div>
+          </div>
+          <div class="map-pin" style="left:35%; top:45%">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Kazanchis — 156</div>
+          </div>
+          <div class="map-pin" style="left:65%; top:55%">
+            <div class="pin-dot" style="background:var(--light-green)"></div>
+            <div class="pin-label">CMC — 180</div>
+          </div>
+          <div class="map-pin" style="left:45%; top:65%">
+            <div class="pin-dot" style="background:var(--gold-dim)"></div>
+            <div class="pin-label">Sarbet — 130</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIST YOUR PROPERTY -->
+<section class="list-section" id="list-property">
+  <div class="container">
+    <div class="list-layout">
+      <div class="list-content reveal">
+        <div class="section-eyebrow" style="color:var(--gold)">Property Owners & Agents</div>
+        <h2 class="section-title" style="color:var(--white)">Reach Thousands of<br>Serious Buyers & Renters</h2>
+        <p class="section-sub">List your property with Sheger Living and get professional exposure across our website and social media channels.</p>
+        <ul class="list-benefits">
+          <li class="list-benefit"><div class="benefit-check">✓</div> Professional listing with high-quality photos & description</li>
+          <li class="list-benefit"><div class="benefit-check">✓</div> Promoted on our Instagram, TikTok & Telegram</li>
+          <li class="list-benefit"><div class="benefit-check">✓</div> Direct inquiries from verified, serious buyers</li>
+          <li class="list-benefit"><div class="benefit-check">✓</div> Performance tracking — see how your listing performs</li>
+          <li class="list-benefit"><div class="benefit-check">✓</div> Dedicated agent support throughout the process</li>
+        </ul>
+        <a href="https://wa.me/251900000000" class="btn-primary" style="width:fit-content;">
+          📞 Talk to an Agent
+        </a>
+      </div>
+      <div class="list-form reveal reveal-delay-2">
+        <h3 style="font-size:24px;color:var(--white);margin-bottom:24px;font-family:'Cormorant Garamond',serif;">Submit Your Property</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp</label>
+            <input type="tel" class="form-input" placeholder="+251 ...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Property Type</label>
+          <select class="form-select">
+            <option value="">Select type</option>
+            <option>Apartment</option>
+            <option>House / Villa</option>
+            <option>Commercial Space</option>
+            <option>Land / Plot</option>
+            <option>Office</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-input" placeholder="Neighborhood">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Purpose</label>
+            <select class="form-select">
+              <option>For Sale</option>
+              <option>For Rent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price (ETB)</label>
+          <input type="text" class="form-input" placeholder="Asking price">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input" rows="3" placeholder="Brief description of the property..." style="resize:vertical;"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitListing(event)">Submit Listing</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="insights">
+  <div class="container">
+    <div class="section-header reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="section-eyebrow">Market Intelligence</div>
+        <h2 class="section-title">Property Insights &<br>Market Trends</h2>
+      </div>
+      <a href="#" class="btn-outline" style="color:var(--deep-green); border-color:rgba(0,0,0,0.2);">View All Articles →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal reveal-delay-1">
+        <div class="blog-image" style="background:linear-gradient(135deg,#1a2e20,#2d4a35);">🏙</div>
+        <div class="blog-body">
+          <span class="blog-tag">Market Trends</span>
+          <h3 class="blog-title">Addis Property Prices in 2024: Where to Invest Now</h3>
+          <p class="blog-excerpt">The Bole and CMC corridors continue to outperform. Here's what the data says about where smart money is moving.</p>
+          <div class="blog-meta">
+            <span>June 2024</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-2">
+        <div class="blog-image" style="background:linear-gradient(135deg,#2e2a1a,#3a3020);">🔑</div>
+        <div class="blog-body">
+          <span class="blog-tag">Buyer's Guide</span>
+          <h3 class="blog-title">First-Time Buyer in Addis? Here's Your Complete Guide</h3>
+          <p class="blog-excerpt">From legal documentation to mortgage options — everything you need to know before making your first property purchase.</p>
+          <div class="blog-meta">
+            <span>May 2024</span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-delay-3">
+        <div class="blog-image" style="background:linear-gradient(135deg,#1a1a2e,#252535);">📈</div>
+        <div class="blog-body">
+          <span class="blog-tag">Investment</span>
+          <h3 class="blog-title">Commercial Real Estate: Why Addis Is Becoming East Africa's Business Hub</h3>
+          <p class="blog-excerpt">Growing demand for Grade-A office space and retail is creating significant opportunities for commercial investors.</p>
+          <div class="blog-meta">
+            <span>April 2024</span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="container">
+    <h2 class="final-title reveal">Ready to Find Your<br><em>Perfect Property?</em></h2>
+    <p class="final-sub reveal">Thousands of verified listings are waiting. Search now or speak to an agent today.</p>
+    <div class="final-ctas reveal">
+      <a href="#listings" class="btn-primary">Browse All Listings</a>
+      <a href="https://wa.me/251900000000" class="btn-outline" style="border-color:rgba(255,255,255,0.3); color:var(--white);">💬 WhatsApp Us</a>
+      <a href="tel:+251900000000" class="btn-outline" style="border-color:rgba(255,255,255,0.3); color:var(--white);">📞 Call Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Sheger<span> Living</span> Properties</div>
+        <p class="footer-brand-desc">Addis Ababa's premier property marketplace. Find, list, and connect — all in one place.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="TikTok">🎵</a>
+          <a href="#" class="footer-social-link" aria-label="Telegram">✈️</a>
+          <a href="#" class="footer-social-link" aria-label="Facebook">📘</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Browse</div>
+        <ul class="footer-links">
+          <li><a href="#">All Listings</a></li>
+          <li><a href="#">For Sale</a></li>
+          <li><a href="#">For Rent</a></li>
+          <li><a href="#">New Developments</a></li>
+          <li><a href="#">Commercial</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Blog & Insights</a></li>
+          <li><a href="#">List Your Property</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Bole, Addis Ababa</a></li>
+          <li><a href="tel:+251900000000">+251 900 000 000</a></li>
+          <li><a href="mailto:info@shegerliving.com">info@shegerliving.com</a></li>
+          <li><a href="https://wa.me/251900000000">WhatsApp</a></li>
+          <li><a href="#">Telegram Channel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Sheger Living Properties. All rights reserved.</span>
+      <div style="display:flex;gap:24px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/251900000000" class="whatsapp-btn" aria-label="Chat on WhatsApp" target="_blank">💬</a>
+
+<script>
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// Counter animation
+function animateCounter(el, target, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const tick = () => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start).toLocaleString() + (el.dataset.suffix || '');
+    if (start < target) requestAnimationFrame(tick);
+  };
+  tick();
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.animated) {
+      e.target.dataset.animated = '1';
+      animateCounter(e.target, parseInt(e.target.dataset.target));
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// Tab filtering
+function filterTab(btn, type) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.property-card');
+  cards.forEach(card => {
+    if (type === 'all' || card.dataset.type === type || (type === 'new' && card.dataset.type === 'new')) {
+      card.style.display = '';
+      card.style.opacity = '0';
+      setTimeout(() => { card.style.transition = 'opacity 0.4s'; card.style.opacity = '1'; }, 50);
+    } else {
+      card.style.display = type === 'new' ? 'none' : (card.dataset.type === type ? '' : 'none');
+    }
+  });
+}
+
+// Save / favorite
+function toggleSave(btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  btn.style.transform = 'scale(1.3)';
+  setTimeout(() => btn.style.transform = '', 200);
+}
+
+// Submit listing
+function submitListing(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = '✓ Submitted! We\'ll be in touch.';
+  btn.style.background = 'var(--light-green)';
+  setTimeout(() => {
+    btn.textContent = 'Submit Listing';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// Smooth stat counter on hero
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat-number.counter').forEach(el => {
+      animateCounter(el, parseInt(el.dataset.target));
+    });
+  }, 1400);
+});
+</script>
+</body>
+</html>
